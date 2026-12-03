@@ -1,0 +1,24 @@
+# Version control
+.git
+.gitignore
+.wt/
+
+# Local scratch / tooling state
+.coda/
+.claude/
+.agents/
+.claude/
+.tasks/
+node_modules/
+__pycache__/
+
+# Local database (seeded at container start)
+server/blueprints.db
+
+# Docs and tests are not needed in the runtime image
+docs/
+tests/
+tools/
+schema/
+blueprints/
+*.log

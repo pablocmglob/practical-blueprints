@@ -1,0 +1,37 @@
+# fly.toml — Fly.io deployment for business-blueprints.
+#
+# The SQLite database lives on a persistent volume mounted at /data, so
+# blueprints created by the team survive redeploys and machine restarts.
+# The volume must be created once before the first deploy:
+#   fly volumes create blueprints_data --size 1 --region <primary_region>
+
+app = "business-blueprints"
+primary_region = "mad"
+
+[build]
+  # Uses the repo Dockerfile (node:22-slim, copies server/ and ui/).
+
+[env]
+  PORT = "8080"
+  # DB on the persistent volume (seed.js and db.js honor BB_DB_PATH).
+  BB_DB_PATH = "/data/blueprints.db"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+[mounts]
+  source = "blueprints_data"
+  destination = "/data"

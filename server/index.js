@@ -578,8 +578,18 @@ const server = http.createServer((req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, "127.0.0.1", () => {
-    console.log(`business-blueprints backend listening on http://127.0.0.1:${PORT}`);
+  // Seed the demo blueprint on boot (idempotent). In ephemeral-container
+  // environments (Cloud Run, App Runner) the DB file does not survive
+  // restarts, so the demo data is re-seeded every start.
+  const { seed } = require("./seed");
+  seed(process.env.BB_DB_PATH);
+
+  // Bind to 0.0.0.0: container platforms (Cloud Run, App Runner, Docker)
+  // route traffic through the container's external interface; binding to
+  // 127.0.0.1 would make the service unreachable.
+  const HOST = process.env.HOST || "0.0.0.0";
+  server.listen(PORT, HOST, () => {
+    console.log(`business-blueprints backend listening on http://${HOST}:${PORT}`);
   });
 }
 
