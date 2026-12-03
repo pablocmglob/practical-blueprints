@@ -1,6 +1,6 @@
 # Task T6 — Fly.io deployment (always-on site for the team)
 
-**State:** In Progress
+**State:** Done
 
 ## Goal
 
