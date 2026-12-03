@@ -72,11 +72,21 @@ habrá unos segundos de espera tras ~15 min de inactividad.
 
 ## Despliegues siguientes
 
-Cada vez que quieras publicar cambios:
+Con el workflow de GitHub Actions (`.github/workflows/deploy.yml`), cada
+push a `main` ejecuta la suite completa de tests y, si pasan, despliega
+automáticamente en Fly. Solo requiere un paso de configuración:
+
+1. Crear el token con scope `deploy`:
+   ```bash
+   fly tokens create deploy -a business-blueprints
+   ```
+2. En GitHub: **Settings → Secrets and variables → Actions → New secret**,
+   nombre `FLY_API_TOKEN`, valor = el token del paso 1.
+
+Sin GitHub Actions, el despliegue manual sigue siendo:
 
 ```bash
-git push            # si conectas GitHub, Fly puede desplegar solo
-fly deploy          # o desplegar manualmente con este comando
+fly deploy
 ```
 
 ## Comandos útiles
