@@ -5,8 +5,8 @@
 # The volume must be created once before the first deploy:
 #   fly volumes create blueprints_data --size 1 --region <primary_region>
 
-app = "business-blueprints"
-primary_region = "mad"
+app = "practical-blueprints"
+primary_region = "lhr"
 
 [build]
   # Uses the repo Dockerfile (node:22-slim, copies server/ and ui/).
